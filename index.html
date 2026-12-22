@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タスク帳</title>
+<meta name="description" content="タスク帳は、タスク・数値の記録・ノートを端末の中でまとめて管理する Android アプリです。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='18 18 72 72'%3E%3Crect width='108' height='108' fill='%239CCC65'/%3E%3Cpath d='M32 34h44v32l-9 9H32z' fill='%23FFF8E1'/%3E%3Cpath d='M39 53l9 9 18-19' fill='none' stroke='%2333691E' stroke-width='6'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#9ccc65,#2c4a17);--bg:light-dark(#fff,#151a10);--ink:light-dark(#1d2b12,#eef5e4);--sub:light-dark(#4b5a3f,#b9c7aa);--line:light-dark(#d5dfc9,#38442c);--link:light-dark(#33691e,#aed581);--paper:#fff8e1;--pen:#33691e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,6vw,72px) max(5vw,16px)}
+.in{max-width:1080px;margin:auto}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1{font-size:clamp(40px,7vw,60px);line-height:1.15}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.35;margin-bottom:24px}
+h3{font-size:19px;line-height:1.5}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.hero{background:var(--field)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.lead{font-size:clamp(18px,2.2vw,21px);margin-top:18px}
+.state{margin-top:18px;font-size:15px}
+.hero a{color:var(--ink)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:14px;line-height:1.5;color:#1d2b12}
+.board b{display:block;margin-bottom:8px;color:var(--ink)}
+.board li{background:var(--paper);padding:14px 12px 18px;margin-bottom:10px;list-style:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);background-image:linear-gradient(315deg,#e6d9a8 10px,transparent 10.5px)}
+.board ul{padding:0}
+.board small{display:block;font-size:13px;color:#5d5c45}
+.done li{color:#5d5c45;text-decoration:line-through}
+.cap{grid-column:1/-1;font-size:13px;color:var(--ink)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,64px)}
+.feat p,.note{color:var(--sub)}
+.data{border-top:1px solid var(--line)}
+.data dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:14px 28px}
+.data dt{font-weight:700}
+.note{margin-top:24px}
+footer{border-top:1px solid var(--line);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px}
+@media(max-width:760px){.hero .in,.feat{grid-template-columns:minmax(0,1fr)}.data dl{grid-template-columns:minmax(0,1fr);gap:2px}.data dd{margin-bottom:16px}.board{gap:8px}.board li{padding-inline:9px}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+  <div>
+    <h1>タスク帳</h1>
+    <p class="lead">タスク、数値の記録、ノート。毎日の管理を 1 つにまとめる Android アプリです。データは端末の中に保存します。</p>
+    <p class="state">現在はテスト中で、招待した方だけに配布しています。<br>興味のある方、テストに協力いただける方は、気軽にご連絡ください。<br><a href="mailto:info@senshin-cs.jp">info@senshin-cs.jp</a></p>
+    <p class="state"><a href="https://mori305.github.io/privacy/privacy">プライバシーポリシー</a></p>
+  </div>
+  <div class="board" role="img" aria-label="カンバン表示の例。未着手、進行中、完了の 3 列にタスクの付箋が並んでいる">
+    <div><b>未着手</b><ul><li>牛乳を買う<small>今日まで</small></li><li>職務経歴書を直す<small>金曜まで</small></li></ul></div>
+    <div><b>進行中</b><ul><li>面接の準備<small>明日まで</small></li></ul></div>
+    <div class="done"><b>完了</b><ul><li>家賃を振り込む</li><li>本を返す</li></ul></div>
+    <p class="cap">カンバン表示のイメージ（実際の画面とは異なります）</p>
+  </div>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+  <h2>できること</h2>
+  <div class="feat">
+    <div><h3>タスクを 4 つの見方で管理</h3><p>リスト、カンバン、カレンダー、ガントチャートを切り替えられます。繰り返しとリマインダー通知も使えます。</p></div>
+    <div><h3>数値を記録してグラフにする</h3><p>家計簿や筋トレの回数などを記録し、推移と目標の達成率を確かめられます。CSV にも出力できます。</p></div>
+    <div><h3>Markdown でノートを書く</h3><p>日ごとのデイリーノートに、その日のタスクと記録のまとめが入ります。全文検索にも対応しています。</p></div>
+    <div><h3>データを持ち出せる</h3><p>データを Markdown ファイルのまま ZIP にまとめて出力します。別の端末で復元したり、PC の Obsidian で読んだりできます。</p></div>
+    <div><h3>集中する時間を計る</h3><p>ポモドーロタイマーで、作業と休憩の時間を区切れます。作業時間は自動で記録します。</p></div>
+    <div><h3>すぐ見えて、しっかり守る</h3><p>ホーム画面のウィジェットで今日のタスクを確認できます。アプリは生体認証や端末の PIN でロックできます。</p></div>
+  </div>
+</div></section>
+
+<section class="band data"><div class="in">
+  <h2>Google カレンダー連携で使う情報</h2>
+  <dl>
+    <dt>目的</dt><dd>タスクの予定を、利用者の Google カレンダーで確認できるようにするためです。連携は任意で、最初は無効になっています。</dd>
+    <dt>送る情報</dt><dd>同期の対象にしたタスクの「タスク名」と「日付」だけです。備考、数値の記録、ノート、タグは送りません。</dd>
+    <dt>求める許可</dt><dd>本アプリが作る「タスク帳」カレンダーと、その予定の作成・更新・削除だけです。ほかのカレンダーや予定は読み取りません。</dd>
+    <dt>やめるとき</dt><dd>アプリの設定画面の「連携を解除」で、いつでも取り消せます。登録済みの予定は Google カレンダーに残ります。</dd>
+  </dl>
+  <p class="note">受け取った情報を広告に使ったり、第三者に販売したりすることはありません。詳しくは<a href="https://mori305.github.io/privacy/privacy">プライバシーポリシー</a>をご覧ください。</p>
+</div></section>
+
+<section class="band data"><div class="in">
+  <h2>アプリの情報</h2>
+  <dl>
+    <dt>対応する端末</dt><dd>Android 8.0 以降</dd>
+    <dt>料金</dt><dd>無料（広告を表示します）</dd>
+    <dt>運営者</dt><dd>せんしんコンピュータサービス</dd>
+    <dt>お問い合わせ</dt><dd><a href="mailto:info@senshin-cs.jp">info@senshin-cs.jp</a></dd>
+  </dl>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <span>© 2026 せんしんコンピュータサービス</span>
+  <a href="https://mori305.github.io/privacy/privacy">プライバシーポリシー</a>
+</div></footer>
+</body>
+</html>
